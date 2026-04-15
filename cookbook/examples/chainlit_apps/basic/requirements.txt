@@ -5,15 +5,17 @@
 #    pip-compile cookbook/examples/chainlit_apps/basic/requirements.in
 #
 agno==2.0.4
-    # via -r cookbook/examples/chainlit_apps/basic/requirements.in
+    # via -r requirements.in
 aiofiles==24.1.0
     # via chainlit
 aiohappyeyeballs==2.6.1
     # via aiohttp
-aiohttp==3.12.15
+aiohttp==3.13.4
     # via traceloop-sdk
 aiosignal==1.4.0
     # via aiohttp
+annotated-doc==0.0.4
+    # via fastapi
 annotated-types==0.7.0
     # via pydantic
 anthropic==0.67.0
@@ -44,8 +46,10 @@ certifi==2025.8.3
     #   httpcore
     #   httpx
     #   requests
-chainlit==2.8.0
-    # via -r cookbook/examples/chainlit_apps/basic/requirements.in
+cffi==2.0.0
+    # via cryptography
+chainlit==2.11.0
+    # via -r requirements.in
 charset-normalizer==3.4.3
     # via requests
 chevron==0.14.0
@@ -57,6 +61,8 @@ click==8.2.1
     #   uvicorn
 colorama==0.4.6
     # via traceloop-sdk
+cryptography==46.0.7
+    # via pyjwt
 cuid==0.4
     # via traceloop-sdk
 dataclasses-json==0.6.7
@@ -70,7 +76,7 @@ distro==1.9.0
     #   posthog
 docstring-parser==0.17.0
     # via agno
-fastapi==0.116.2
+fastapi==0.135.3
     # via chainlit
 filelock==3.19.1
     # via huggingface-hub
@@ -143,7 +149,7 @@ markupsafe==3.0.2
     # via jinja2
 marshmallow==3.26.1
     # via dataclasses-json
-mcp==1.14.0
+mcp==1.23.0
     # via chainlit
 mdurl==0.1.2
     # via markdown-it-py
@@ -158,7 +164,7 @@ mypy-extensions==1.1.0
 nest-asyncio==1.6.0
     # via chainlit
 openai==1.107.3
-    # via -r cookbook/examples/chainlit_apps/basic/requirements.in
+    # via -r requirements.in
 opentelemetry-api==1.37.0
     # via
     #   opentelemetry-exporter-otlp-proto-grpc
@@ -425,6 +431,8 @@ protobuf==6.32.1
     # via
     #   googleapis-common-protos
     #   opentelemetry-proto
+pycparser==3.0
+    # via cffi
 pydantic==2.11.9
     # via
     #   agno
@@ -446,7 +454,9 @@ pydantic-settings==2.10.1
 pygments==2.19.2
     # via rich
 pyjwt==2.10.1
-    # via chainlit
+    # via
+    #   chainlit
+    #   mcp
 python-dateutil==2.9.0.post0
     # via posthog
 python-dotenv==1.1.1
@@ -456,7 +466,7 @@ python-dotenv==1.1.1
     #   pydantic-settings
 python-engineio==4.12.2
     # via python-socketio
-python-multipart==0.0.20
+python-multipart==0.0.26
     # via
     #   agno
     #   chainlit
@@ -471,7 +481,7 @@ referencing==0.36.2
     # via
     #   jsonschema
     #   jsonschema-specifications
-requests==2.32.5
+requests==2.33.0
     # via
     #   huggingface-hub
     #   opentelemetry-exporter-otlp-proto-http
@@ -501,7 +511,7 @@ sniffio==1.3.1
     #   openai
 sse-starlette==3.0.2
     # via mcp
-starlette==0.48.0
+starlette==0.49.1
     # via
     #   chainlit
     #   fastapi
@@ -531,6 +541,7 @@ typing-extensions==4.15.0
     #   fastapi
     #   grpcio
     #   huggingface-hub
+    #   mcp
     #   openai
     #   opentelemetry-api
     #   opentelemetry-exporter-otlp-proto-grpc
@@ -546,17 +557,19 @@ typing-extensions==4.15.0
     #   typing-inspection
 typing-inspect==0.9.0
     # via dataclasses-json
-typing-inspection==0.4.1
+typing-inspection==0.4.2
     # via
+    #   fastapi
+    #   mcp
     #   pydantic
     #   pydantic-settings
-urllib3==2.5.0
+urllib3==2.6.3
     # via requests
 uvicorn==0.35.0
     # via
     #   chainlit
     #   mcp
-watchfiles==0.24.0
+watchfiles==1.1.1
     # via chainlit
 wrapt==1.17.3
     # via
